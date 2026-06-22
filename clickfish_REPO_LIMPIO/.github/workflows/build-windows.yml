@@ -1,0 +1,39 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Compilar ejecutables
+        shell: cmd
+        run: CONSTRUIR_APPS.bat
+
+      - name: Subir artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClickFish-Windows
+          path: |
+            dist/ClickFish_Atacante.exe
+            dist/ClickFish_Victima.exe
+            dist/IP_INSTRUCTOR.txt
+            dist/LIMPIAR_PUERTOS.bat

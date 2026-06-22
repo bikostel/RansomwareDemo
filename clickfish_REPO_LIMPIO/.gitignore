@@ -1,0 +1,24 @@
+# Builds
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs/reportes de ejecucion
+exfil_logs/
+reports/
+*.log
+
+# Archivos generados en runtime
+captcha_demo.html
+exfil_payload.ps1
+COMANDO_VICTIMA_DEMO.txt
+
+# Sistema
+.DS_Store
+Thumbs.db
